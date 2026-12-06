@@ -17,3 +17,6 @@ MonoBehaviour:
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 25}
   maxDebris: 10
+  baseFov: 25
+  maxFovs: {x: 20, y: 30}
+  fovBaseHeightArea: {x: 3, y: 7}

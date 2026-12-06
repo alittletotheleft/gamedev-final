@@ -1,3 +1,4 @@
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
         velocity = Vector3.zero;
     }
 
+
     private void FixedUpdate()
     {
         float fly = inputFly.y * playerStats.FlySpeed;
@@ -33,6 +35,12 @@ public class PlayerMovement : MonoBehaviour
         Vector3 clamped = rigidbody.position;
         clamped.y = Mathf.Clamp(clamped.y, playerStats.HeightClamps.x, playerStats.HeightClamps.y);
         rigidbody.position = clamped;
+    }
+
+    private void LateUpdate()
+    {
+        float lensValue = (rigidbody.position.y-playerStats.HeightClamps.x)/(playerStats.HeightClamps.y-playerStats.HeightClamps.x);
+        playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, lensValue);
     }
 
     public void Slide(InputAction.CallbackContext context)

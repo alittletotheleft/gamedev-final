@@ -5,19 +5,19 @@ public class PlayerStats : ScriptableObject
 {
     [Header("Movement")]
     [SerializeField] private float slideSpeed = 100f;
-    [SerializeField] private float flySpeed = 100f;
-    [Min(0f)] 
-    [SerializeField] private float moveSmoothness = 0.25f;
-    [SerializeField] private Vector2 heightClamps = new(0f, 10f);
     public float SlideSpeed { get => slideSpeed; }
+    [SerializeField] private float flySpeed = 100f;
     public float FlySpeed { get => flySpeed; }
+    [Min(0f)]
+    [SerializeField] private float moveSmoothness = 0.25f;
     public float MoveSmoothness { get => moveSmoothness; }
+    [SerializeField] private Vector2 heightClamps = new(0f, 10f);
     public Vector2 HeightClamps { get => heightClamps; }
 
     [Header("Gameplay")]
     [SerializeField] private int maxDebris = 10;
-    private int debris;
     public int MaxDebris { get => maxDebris; }
+    private int debris;
     public int Debris
     {
         get => debris;
@@ -26,4 +26,6 @@ public class PlayerStats : ScriptableObject
             debris = Mathf.Clamp(value, 0, maxDebris);
         }
     }
+    [SerializeField] private Vector2 maxFovs = new(15f, 40f);
+    public Vector2 MaxFovs { get => maxFovs; }
 }
