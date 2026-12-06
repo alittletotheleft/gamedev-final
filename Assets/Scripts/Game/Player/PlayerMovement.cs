@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private CinemachineCamera playerCamera;
+    [SerializeField] private CinemachineCameraOffset playerCameraOffset;
     private Rigidbody rigidbody;
     private Vector2 inputSlide;
     private Vector2 inputFly;
@@ -19,7 +20,6 @@ public class PlayerMovement : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         velocity = Vector3.zero;
     }
-
 
     private void FixedUpdate()
     {
@@ -39,8 +39,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        float lensValue = (rigidbody.position.y-playerStats.HeightClamps.x)/(playerStats.HeightClamps.y-playerStats.HeightClamps.x);
-        playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, lensValue);
+        float value = (rigidbody.position.y-playerStats.HeightClamps.x)/(playerStats.HeightClamps.y-playerStats.HeightClamps.x);
+        playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, value);
+        playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, value);;
     }
 
     public void Slide(InputAction.CallbackContext context)

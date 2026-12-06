@@ -15,6 +15,8 @@ public class PlayerStats : ScriptableObject
     public Vector2 HeightClamps { get => heightClamps; }
     [SerializeField] private Vector2 maxFovs = new(15f, 40f);
     public Vector2 MaxFovs { get => maxFovs; }
+    [SerializeField] private Vector2 maxViewOffsets = new(-3f, -7f);
+    public Vector2 MaxViewOffsets { get => maxViewOffsets; }
 
     [Header("Gameplay")]
     [SerializeField] private int maxDebris = 15;

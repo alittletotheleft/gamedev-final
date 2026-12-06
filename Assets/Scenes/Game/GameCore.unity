@@ -2827,6 +2827,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
   playerCamera: {fileID: 2090774560}
+  playerCameraOffset: {fileID: 2090774564}
 --- !u!65 &1290251491
 BoxCollider:
   m_ObjectHideFlags: 0
