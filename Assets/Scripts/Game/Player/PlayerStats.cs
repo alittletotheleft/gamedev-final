@@ -13,19 +13,18 @@ public class PlayerStats : ScriptableObject
     public float MoveSmoothness { get => moveSmoothness; }
     [SerializeField] private Vector2 heightClamps = new(0f, 10f);
     public Vector2 HeightClamps { get => heightClamps; }
-
-    [Header("Gameplay")]
-    [SerializeField] private int maxDebris = 10;
-    public int MaxDebris { get => maxDebris; }
-    private int debris;
-    public int Debris
-    {
-        get => debris;
-        set
-        {
-            debris = Mathf.Clamp(value, 0, maxDebris);
-        }
-    }
     [SerializeField] private Vector2 maxFovs = new(15f, 40f);
     public Vector2 MaxFovs { get => maxFovs; }
+
+    [Header("Gameplay")]
+    [SerializeField] private int maxDebris = 15;
+    public int MaxDebris { get => maxDebris; }
+    private int debris;
+    public int Debris { get => debris; set { debris = Mathf.Clamp(value, 0, maxDebris); } }
+    [SerializeField] private int beamDamage = 1;
+    public int BeamDamage { get => beamDamage; }
+    [SerializeField] private float beamCooldown = 0.25f;
+    public float BeamCooldown { get => beamCooldown; }
+    private bool isBeamOnCooldown;
+    public bool IsBeamOnCooldown { get => isBeamOnCooldown; set { isBeamOnCooldown = value; } }
 }
