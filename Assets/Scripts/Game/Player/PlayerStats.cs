@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Player Stats", menuName = "ScriptableObjects/Data/Player Stats")]
@@ -29,4 +30,10 @@ public class PlayerStats : ScriptableObject
     public float BeamCooldown { get => beamCooldown; }
     private bool isBeamOnCooldown;
     public bool IsBeamOnCooldown { get => isBeamOnCooldown; set { isBeamOnCooldown = value; } }
+    [SerializeField] private float beamSpeed = 10f;
+    public float BeamSpeed { get => beamSpeed; }
+    [SerializeField] private bool useBeamPullForce = false;
+    public bool UseBeamPullForce { get => useBeamPullForce; }
+    [SerializeField] private float beamPullForce = 50f;
+    public float BeamPullForce { get => beamPullForce; }
 }

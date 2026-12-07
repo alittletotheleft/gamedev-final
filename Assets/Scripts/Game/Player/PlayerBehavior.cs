@@ -11,6 +11,7 @@ public class PlayerBehavior : MonoBehaviour
     {
         beam.SetActive(false);
         playerStats.IsBeamOnCooldown = false;
+        playerStats.Debris = 0;
     }
     
     public void Beam(InputAction.CallbackContext context)
@@ -46,5 +47,11 @@ public class PlayerBehavior : MonoBehaviour
         playerStats.IsBeamOnCooldown = true;
         yield return new WaitForSeconds(playerStats.BeamCooldown);
         playerStats.IsBeamOnCooldown = false;
+    }
+    
+    public void OnDebrisCollect(DebrisEventOption option)
+    {
+        playerStats.Debris += option.value;
+        Debug.Log($"[Player]: Collected {option.value} debris ({playerStats.Debris})");
     }
 }

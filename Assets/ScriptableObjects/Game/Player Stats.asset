@@ -12,9 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 252fd97f51e6ce045b007a3ec701d95b, type: 3}
   m_Name: Player Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  slideSpeed: 25
+  slideSpeed: 35
   flySpeed: 20
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 30}
-  maxDebris: 10
   maxFovs: {x: 20, y: 30}
+  maxViewOffsets: {x: -3, y: -12}
+  maxDebris: 10
+  beamDamage: 1
+  beamCooldown: 0.25
+  beamSpeed: 15
+  useBeamPullForce: 1
+  beamPullForce: 40
