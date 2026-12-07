@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class Debris : MonoBehaviour, IBeamable
+public class Debris : MonoBehaviour, IBeamable, IExplodable
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private DebrisEvent ev_DebrisCollect;

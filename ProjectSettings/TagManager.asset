@@ -8,6 +8,7 @@ TagManager:
   - Beam
   - Debris
   - Chute
+  - Ground
   layers:
   - Default
   - TransparentFX

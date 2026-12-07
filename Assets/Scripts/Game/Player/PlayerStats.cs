@@ -22,10 +22,26 @@ public class PlayerStats : ScriptableObject
     public AnimationCurve CameraSmoothnessCurve { get => cameraSmoothnessCurve; }
 
     [Header("Gameplay")]
+
+    [Header("Debris")]
     [SerializeField] private int maxDebris = 15;
     public int MaxDebris { get => maxDebris; }
     private int debris;
     public int Debris { get => debris; set { debris = Mathf.Clamp(value, 0, maxDebris); } }
+    
+    [Header("Debris Ball")]
+    [SerializeField] private Vector2 ballExplosionForceRange = new(3f, 15f);
+    public Vector2 BallExplosionForceRange { get => ballExplosionForceRange; }
+    [SerializeField] private Vector2 ballExplosionUpwardsModifierRange = new(3f, 15f);
+    public Vector2 BallExplosionUpwardsModifierRange { get => ballExplosionUpwardsModifierRange; }
+    [SerializeField] private Vector2 ballExplosionRadiusRange = new(10f, 25f);
+    public Vector2 BallExplosionRadiusRange { get => ballExplosionRadiusRange; }
+    [SerializeField] private Vector2Int maxBallExplosionDamageRange = new(1, 10);
+    public Vector2Int MaxBallExplosionDamageRange { get => maxBallExplosionDamageRange; }
+    [SerializeField] private float ballCooldown = 1f;
+    public float BallCooldown { get => ballCooldown; }
+
+    [Header("Beam")]
     [SerializeField] private int beamDamage = 1;
     public int BeamDamage { get => beamDamage; }
     [SerializeField] private float beamDamageCooldown = 0.25f;

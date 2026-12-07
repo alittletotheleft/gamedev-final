@@ -6,14 +6,17 @@ public class PlayerBehavior : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private GameObject beam;
+    [SerializeField] private GameObject debrisBall;
+    private bool isDebrisBallOnCooldown;
 
     private void Start()
     {
         beam.SetActive(false);
         playerStats.IsBeamDamageOnCooldown = false;
         playerStats.Debris = 0;
+        isDebrisBallOnCooldown = false;
     }
-    
+
     public void Beam(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -28,12 +31,37 @@ public class PlayerBehavior : MonoBehaviour
 
     public void Primary(InputAction.CallbackContext context)
     {
-        
+        if (context.started)
+        {
+            Debug.Log("[Player]: Primary started");
+            if (playerStats.Debris > 0 && !isDebrisBallOnCooldown)
+            {
+                SpawnDebrisBall();
+                Debug.Log("[Player]: Debris ball spawned");
+            }
+        }
     }
 
     public void Secondary(InputAction.CallbackContext context)
     {
-        
+
+    }
+
+    public void SpawnDebrisBall()
+    {
+        GameObject go = Instantiate(debrisBall, transform.position, Quaternion.identity);
+        DebrisBall ball = go.GetComponent<DebrisBall>();
+        ball.Initialize(((float)playerStats.Debris)/playerStats.MaxDebris);
+        playerStats.Debris = 0;
+        StartCoroutine(DebrisBallCooldown());
+    }
+
+    private IEnumerator DebrisBallCooldown()
+    {
+        if (isDebrisBallOnCooldown) yield break;
+        isDebrisBallOnCooldown = true;
+        yield return new WaitForSeconds(playerStats.BallCooldown);
+        isDebrisBallOnCooldown = false;
     }
 
     public void OnBeamDamage()
@@ -48,7 +76,7 @@ public class PlayerBehavior : MonoBehaviour
         yield return new WaitForSeconds(playerStats.BeamDamageCooldown);
         playerStats.IsBeamDamageOnCooldown = false;
     }
-    
+
     public void OnDebrisCollect(DebrisEventOption option)
     {
         playerStats.Debris += option.value;

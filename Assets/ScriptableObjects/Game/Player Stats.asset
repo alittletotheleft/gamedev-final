@@ -42,7 +42,12 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxDebris: 10
+  maxDebris: 15
+  ballExplosionForceRange: {x: 3, y: 6}
+  ballExplosionUpwardsModifierRange: {x: 2, y: 4}
+  ballExplosionRadiusRange: {x: 10, y: 20}
+  maxBallExplosionDamageRange: {x: 1, y: 10}
+  ballCooldown: 1
   beamDamage: 1
   beamDamageCooldown: 0.25
   beamForce: 25
