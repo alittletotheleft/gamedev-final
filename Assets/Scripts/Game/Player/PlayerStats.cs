@@ -18,6 +18,8 @@ public class PlayerStats : ScriptableObject
     public Vector2 MaxFovs { get => maxFovs; }
     [SerializeField] private Vector2 maxViewOffsets = new(-3f, -7f);
     public Vector2 MaxViewOffsets { get => maxViewOffsets; }
+    [SerializeField] private AnimationCurve cameraSmoothnessCurve = AnimationCurve.Linear(0f,0f,1f,1f);
+    public AnimationCurve CameraSmoothnessCurve { get => cameraSmoothnessCurve; }
 
     [Header("Gameplay")]
     [SerializeField] private int maxDebris = 15;
@@ -26,12 +28,14 @@ public class PlayerStats : ScriptableObject
     public int Debris { get => debris; set { debris = Mathf.Clamp(value, 0, maxDebris); } }
     [SerializeField] private int beamDamage = 1;
     public int BeamDamage { get => beamDamage; }
-    [SerializeField] private float beamCooldown = 0.25f;
-    public float BeamCooldown { get => beamCooldown; }
-    private bool isBeamOnCooldown;
-    public bool IsBeamOnCooldown { get => isBeamOnCooldown; set { isBeamOnCooldown = value; } }
-    [SerializeField] private float beamSpeed = 10f;
-    public float BeamSpeed { get => beamSpeed; }
+    [SerializeField] private float beamDamageCooldown = 0.25f;
+    public float BeamDamageCooldown { get => beamDamageCooldown; }
+    private bool isBeamDamageOnCooldown;
+    public bool IsBeamDamageOnCooldown { get => isBeamDamageOnCooldown; set { isBeamDamageOnCooldown = value; } }
+    [Tooltip("For pulling objects upwards into the player's chute")]
+    [SerializeField] private float beamForce = 10f;
+    public float BeamForce { get => beamForce; }
+    [Tooltip("For pulling objects along with the beam when the player moves")]
     [SerializeField] private bool useBeamPullForce = false;
     public bool UseBeamPullForce { get => useBeamPullForce; }
     [SerializeField] private float beamPullForce = 50f;

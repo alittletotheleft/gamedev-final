@@ -38,10 +38,11 @@ public class Debris : MonoBehaviour, IBeamable
         Vector3 targetMoveDirection = target.position - targetPreviousPosition;
         Vector3 movement;
         if (playerStats.UseBeamPullForce)
-            movement = (targetPointDirection.normalized * playerStats.BeamSpeed) + (targetMoveDirection * playerStats.BeamPullForce);
+            movement = (targetPointDirection.normalized * playerStats.BeamForce) + (targetMoveDirection * playerStats.BeamPullForce);
         else
-            movement = targetPointDirection.normalized * playerStats.BeamSpeed;
-        rigidbody.linearVelocity = movement;
+            movement = targetPointDirection.normalized * playerStats.BeamForce;
+        // rigidbody.linearVelocity = movement;
+        rigidbody.AddForce(movement, ForceMode.Acceleration);
         // Debug.Log($"[{gameObject.name}]: {targetPointDirection.normalized}, {targetMoveDirection.normalized}");
     }
 
@@ -56,7 +57,7 @@ public class Debris : MonoBehaviour, IBeamable
     {
         isBeamed = false;
         rigidbody.useGravity = true;
-        rigidbody.linearVelocity = Vector3.zero;
+        // rigidbody.linearVelocity = Vector3.zero;
     }
 
     private void OnTriggerEnter(Collider other)

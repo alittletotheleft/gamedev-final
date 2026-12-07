@@ -19,7 +19,7 @@ public class Beam : MonoBehaviour
         IDamageable damageable = other.GetComponent<IDamageable>();
         if (damageable != null)
         {
-            if (playerStats.IsBeamOnCooldown) return;
+            if (playerStats.IsBeamDamageOnCooldown) return;
             Debug.Log($"[Beam]: Dealing damage to {other.gameObject.name}.");
             damageable.Damage(playerStats.BeamDamage);
             ev_BeamDamage.Invoke();

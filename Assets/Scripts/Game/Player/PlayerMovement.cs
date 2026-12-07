@@ -40,8 +40,8 @@ public class PlayerMovement : MonoBehaviour
     private void LateUpdate()
     {
         float value = (rigidbody.position.y-playerStats.HeightClamps.x)/(playerStats.HeightClamps.y-playerStats.HeightClamps.x);
-        playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, value);
-        playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, value);;
+        playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, playerStats.CameraSmoothnessCurve.Evaluate(value));
+        playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, playerStats.CameraSmoothnessCurve.Evaluate(value));;
     }
 
     public void Slide(InputAction.CallbackContext context)

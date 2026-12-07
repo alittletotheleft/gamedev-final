@@ -16,11 +16,35 @@ MonoBehaviour:
   flySpeed: 20
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 30}
-  maxFovs: {x: 20, y: 30}
+  maxFovs: {x: 20, y: 32}
   maxViewOffsets: {x: -3, y: -12}
+  cameraSmoothnessCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.519913
+      outSlope: 0.519913
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.28093454
+    - serializedVersion: 3
+      time: 0.9966736
+      value: 1.0019035
+      inSlope: 0.5179069
+      outSlope: 0.5179069
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.32441938
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   maxDebris: 10
   beamDamage: 1
-  beamCooldown: 0.25
-  beamSpeed: 15
-  useBeamPullForce: 1
-  beamPullForce: 40
+  beamDamageCooldown: 0.25
+  beamForce: 25
+  useBeamPullForce: 0
+  beamPullForce: 120

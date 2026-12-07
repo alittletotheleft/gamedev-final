@@ -10,7 +10,7 @@ public class PlayerBehavior : MonoBehaviour
     private void Start()
     {
         beam.SetActive(false);
-        playerStats.IsBeamOnCooldown = false;
+        playerStats.IsBeamDamageOnCooldown = false;
         playerStats.Debris = 0;
     }
     
@@ -38,15 +38,15 @@ public class PlayerBehavior : MonoBehaviour
 
     public void OnBeamDamage()
     {
-        if (playerStats.IsBeamOnCooldown) return;
+        if (playerStats.IsBeamDamageOnCooldown) return;
         StartCoroutine(BeamCooldown());
     }
 
     private IEnumerator BeamCooldown()
     {
-        playerStats.IsBeamOnCooldown = true;
-        yield return new WaitForSeconds(playerStats.BeamCooldown);
-        playerStats.IsBeamOnCooldown = false;
+        playerStats.IsBeamDamageOnCooldown = true;
+        yield return new WaitForSeconds(playerStats.BeamDamageCooldown);
+        playerStats.IsBeamDamageOnCooldown = false;
     }
     
     public void OnDebrisCollect(DebrisEventOption option)
