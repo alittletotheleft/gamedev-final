@@ -381,7 +381,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca421ff175813dd4892554e9f2c050a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
+  mainCollider: {fileID: 9205601664631832565}
   baseHealth: 20
+  shakeIntensity: 1
+  shakeDuration: 0.35
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -1.2480816
+      outSlope: -1.2480816
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.40023586
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  explosionForce: 5
+  explosionUpwardModifier: 3
+  debrisList:
+  - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
+  debrisCountRange: {x: 12, y: 16}
 --- !u!54 &3380771323115066206
 Rigidbody:
   m_ObjectHideFlags: 0
