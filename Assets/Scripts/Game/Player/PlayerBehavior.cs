@@ -33,11 +33,11 @@ public class PlayerBehavior : MonoBehaviour
     {
         if (context.started)
         {
-            Debug.Log("[Player]: Primary started");
+            // Debug.Log("[Player]: Primary started");
             if (playerStats.Debris > 0 && !isDebrisBallOnCooldown)
             {
                 SpawnDebrisBall();
-                Debug.Log("[Player]: Debris ball spawned");
+                // Debug.Log("[Player]: Debris ball spawned");
             }
         }
     }
@@ -80,6 +80,6 @@ public class PlayerBehavior : MonoBehaviour
     public void OnDebrisCollect(DebrisEventOption option)
     {
         playerStats.Debris += option.value;
-        Debug.Log($"[Player]: Collected {option.value} debris ({playerStats.Debris})");
+        // Debug.Log($"[Player]: Collected {option.value} debris ({playerStats.Debris})");
     }
 }

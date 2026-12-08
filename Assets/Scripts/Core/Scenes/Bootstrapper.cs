@@ -8,5 +8,6 @@ public class Bootstrapper : MonoBehaviour
     public void Awake()
     {
         SceneManager.LoadScene(scene.SceneName, LoadSceneMode.Additive);
+        Destroy(gameObject);
     }
 }

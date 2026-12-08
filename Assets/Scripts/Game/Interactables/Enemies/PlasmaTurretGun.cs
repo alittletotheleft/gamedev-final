@@ -44,9 +44,9 @@ public class PlasmaTurretGun : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log($"[{gameObject.name}]: Gun on cooldown...");
+            // Debug.Log($"[{gameObject.name}]: Gun on cooldown...");
             yield return fireCooldown;
-            Debug.Log($"[{gameObject.name}]: Firing gun!!!");
+            // Debug.Log($"[{gameObject.name}]: Firing gun!!!");
             foreach (Transform barrel in barrels)
             {
                 GameObject go = Instantiate(bullet, barrel.position, transform.rotation);

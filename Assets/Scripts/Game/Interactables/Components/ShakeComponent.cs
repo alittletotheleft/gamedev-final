@@ -32,6 +32,7 @@ public class ShakeComponent : MonoBehaviour
         {
             StopCoroutine(shakeCoroutine);
             shakeCoroutine = null;
+            transform.position = originalPosition;
         }
         shakeCoroutine = StartCoroutine(ShakeCoroutine());
     }
@@ -39,6 +40,7 @@ public class ShakeComponent : MonoBehaviour
     private IEnumerator ShakeCoroutine()
     {
         float time = 0f;
+        originalPosition = transform.position;
         while (time < shakeDuration)
         {
             float actualIntensity = Mathf.Lerp(
