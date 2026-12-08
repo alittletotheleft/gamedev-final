@@ -9,6 +9,7 @@ TagManager:
   - Debris
   - Chute
   - Ground
+  - Turret
   layers:
   - Default
   - TransparentFX

@@ -344,6 +344,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1083494116150945543}
   - component: {fileID: 7586774100615498249}
+  - component: {fileID: 3726682275797854766}
+  - component: {fileID: 2112118995457318945}
+  - component: {fileID: 6916432072402792475}
   - component: {fileID: 3380771323115066206}
   - component: {fileID: 9205601664631832565}
   m_Layer: 8
@@ -381,26 +384,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca421ff175813dd4892554e9f2c050a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
-  mainCollider: {fileID: 9205601664631832565}
-  baseHealth: 20
+--- !u!114 &3726682275797854766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2370381055013265852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db3599e02ccf3364a925c74a89f2fa55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  startingHealth: 15
+  maxHealth: 15
+  deathResponse:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7586774100615498249}
+        m_TargetAssemblyTypeName: Building, Assembly-CSharp
+        m_MethodName: Die
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2112118995457318945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2370381055013265852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e32820fbdd3010844af08061dcb6c6ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebrisComponent
+  debrisList:
+  - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
+  debrisCountRange: {x: 8, y: 12}
+  explosionForce: 5
+  explosionUpwardModifier: 3
+--- !u!114 &6916432072402792475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2370381055013265852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b143a79324e448b55149ad76b0cbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShakeComponent
   shakeIntensity: 1
-  shakeDuration: 0.35
-  shakeCurve:
+  shakeIntensityCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: -1.2480816
-      outSlope: -1.2480816
+      inSlope: 0
+      outSlope: -1
       tangentMode: 0
-      weightedMode: 3
+      weightedMode: 0
       inWeight: 0
-      outWeight: 0.40023586
+      outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 0
-      inSlope: 0
+      inSlope: -1
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -409,11 +467,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  explosionForce: 5
-  explosionUpwardModifier: 3
-  debrisList:
-  - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
-  debrisCountRange: {x: 12, y: 16}
+  shakeDuration: 0.35
 --- !u!54 &3380771323115066206
 Rigidbody:
   m_ObjectHideFlags: 0
