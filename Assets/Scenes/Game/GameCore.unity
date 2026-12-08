@@ -9450,7 +9450,7 @@ GameObject:
   - component: {fileID: 1985147568}
   - component: {fileID: 1985147571}
   - component: {fileID: 1985147569}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Chute
   m_TagString: Chute
   m_Icon: {fileID: 0}

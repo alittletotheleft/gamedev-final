@@ -17,12 +17,14 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
     private Vector3 velocity;
     private float speedModifier;
     private Coroutine speedModifierCoroutine;
+    private float degree;
 
     private void Start()
     {
         rigidbody = GetComponent<Rigidbody>();
         velocity = Vector3.zero;
         speedModifier = 1f;
+        degree = 0f;
     }
 
     private void FixedUpdate()
@@ -46,7 +48,14 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
         float value = (rigidbody.position.y - playerStats.HeightClamps.x) / (playerStats.HeightClamps.y - playerStats.HeightClamps.x);
         playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, playerStats.CameraSmoothnessCurve.Evaluate(value));
         playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, playerStats.CameraSmoothnessCurve.Evaluate(value)); ;
-        playerCamera.Lens.Dutch = Mathf.SmoothStep(12f, 0f, speedModifier);
+        
+        float dutchValue = Mathf.Sin(degree * playerStats.CameraDutchFrequency * Mathf.Deg2Rad) * playerStats.CameraDutchIntensity;
+        playerCamera.Lens.Dutch = Mathf.SmoothStep(dutchValue, 0f, speedModifier);
+        degree += 1f * Time.deltaTime;
+        if (degree > 360f)
+        {
+            degree = 0f;
+        }
     }
 
     public void Slide(InputAction.CallbackContext context)

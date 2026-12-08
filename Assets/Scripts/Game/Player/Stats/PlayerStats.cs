@@ -20,6 +20,10 @@ public class PlayerStats : ScriptableObject
     public Vector2 MaxViewOffsets { get => maxViewOffsets; }
     [SerializeField] private AnimationCurve cameraSmoothnessCurve = AnimationCurve.Linear(0f,0f,1f,1f);
     public AnimationCurve CameraSmoothnessCurve { get => cameraSmoothnessCurve; }
+    [SerializeField] private float cameraDutchIntensity = 8f;
+    public float CameraDutchIntensity { get => cameraDutchIntensity; }
+    [SerializeField] private float cameraDutchFrequency = 4f;
+    public float CameraDutchFrequency { get => cameraDutchFrequency; }
 
     [Header("Gameplay")]
 

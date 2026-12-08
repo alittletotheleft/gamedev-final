@@ -42,6 +42,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  cameraDutchIntensity: 5
+  cameraDutchFrequency: 800
   maxDebris: 15
   ballExplosionForceRange: {x: 3, y: 6}
   ballExplosionUpwardsModifierRange: {x: 2, y: 4}
