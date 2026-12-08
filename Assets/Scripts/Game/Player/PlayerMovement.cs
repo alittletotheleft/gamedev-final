@@ -1,11 +1,12 @@
 using System;
+using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, ISpeedModifiable
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private CinemachineCamera playerCamera;
@@ -14,24 +15,27 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 inputSlide;
     private Vector2 inputFly;
     private Vector3 velocity;
+    private float speedModifier;
+    private Coroutine speedModifierCoroutine;
 
     private void Start()
     {
         rigidbody = GetComponent<Rigidbody>();
         velocity = Vector3.zero;
+        speedModifier = 1f;
     }
 
     private void FixedUpdate()
     {
-        float fly = inputFly.y * playerStats.FlySpeed;
+        float fly = inputFly.y * playerStats.FlySpeed * speedModifier;
         Vector3 movement = new(
-            inputSlide.x * playerStats.SlideSpeed, fly, inputSlide.y * playerStats.SlideSpeed
+            inputSlide.x * playerStats.SlideSpeed * speedModifier, fly, inputSlide.y * playerStats.SlideSpeed * speedModifier
         );
 
         rigidbody.linearVelocity = Vector3.SmoothDamp(
             rigidbody.linearVelocity, movement, ref velocity, playerStats.MoveSmoothness
         );
-        
+
         Vector3 clamped = rigidbody.position;
         clamped.y = Mathf.Clamp(clamped.y, playerStats.HeightClamps.x, playerStats.HeightClamps.y);
         rigidbody.position = clamped;
@@ -39,9 +43,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        float value = (rigidbody.position.y-playerStats.HeightClamps.x)/(playerStats.HeightClamps.y-playerStats.HeightClamps.x);
+        float value = (rigidbody.position.y - playerStats.HeightClamps.x) / (playerStats.HeightClamps.y - playerStats.HeightClamps.x);
         playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, playerStats.CameraSmoothnessCurve.Evaluate(value));
-        playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, playerStats.CameraSmoothnessCurve.Evaluate(value));;
+        playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, playerStats.CameraSmoothnessCurve.Evaluate(value)); ;
+        playerCamera.Lens.Dutch = Mathf.SmoothStep(12f, 0f, speedModifier);
     }
 
     public void Slide(InputAction.CallbackContext context)
@@ -52,5 +57,29 @@ public class PlayerMovement : MonoBehaviour
     public void Fly(InputAction.CallbackContext context)
     {
         inputFly = context.ReadValue<Vector2>();
+    }
+
+    public void ModifySpeed(float modifier)
+    {
+        if (speedModifierCoroutine != null)
+        {
+            StopCoroutine(speedModifierCoroutine);
+            speedModifierCoroutine = null;
+        }
+        speedModifierCoroutine = StartCoroutine(ModifySpeedCoroutine(modifier, 1f, 2f));
+    }
+
+    private IEnumerator ModifySpeedCoroutine(float a, float b, float duration)
+    {
+        float time = 0f;
+        speedModifier = a;
+        while (time < duration)
+        {
+            speedModifier = Mathf.Lerp(a, b, time / duration);
+            time += Time.deltaTime;
+            yield return null;
+        }
+        speedModifier = b;
+        speedModifierCoroutine = null;
     }
 }

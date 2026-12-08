@@ -31,13 +31,10 @@ public class EnemyBullet : MonoBehaviour
         {
             Rigidbody rigidbody = other.attachedRigidbody;
             if (rigidbody == null) return;
-            // if (rigidbody.TryGetComponent(out IDamageable damageable))
-            // {
-            //     damageable.Damage(enemyBulletOption.damage);
-            // }
-            if (rigidbody.CompareTag("Player"))
+            // if (rigidbody.CompareTag("Player"))
+            if (rigidbody.TryGetComponent(out ISpeedModifiable speedModifiable))
             {
-                
+                speedModifiable.ModifySpeed(0.25f);
             }
             Die();
         }
