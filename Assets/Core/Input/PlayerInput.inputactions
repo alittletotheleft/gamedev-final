@@ -313,7 +313,7 @@
             ]
         },
         {
-            "name": "UI",
+            "name": "Pause",
             "id": "387a15af-0eda-48ee-a0c3-edcdf9ae9026",
             "actions": [
                 {
@@ -358,6 +358,46 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Unpause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Game Over",
+            "id": "95040e88-be5d-41b2-bd96-e775b46d3046",
+            "actions": [
+                {
+                    "name": "Exit",
+                    "type": "Button",
+                    "id": "d49461d4-5388-4d03-a768-b3549c0f4dff",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "17f271e9-36c4-4ba2-890f-ec7131c55ebb",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Exit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f00e36b1-3aa3-4a00-88f5-e3c778abe454",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Exit",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

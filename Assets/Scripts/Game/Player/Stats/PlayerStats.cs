@@ -8,6 +8,8 @@ public class PlayerStats : ScriptableObject
     [SerializeField] private VoidEvent ev_DebrisChange;
     
     [Header("Movement")]
+    [SerializeField] private Vector3 startingPosition;
+    public Vector3 StartingPosition { get => startingPosition; }
     [SerializeField] private float slideSpeed = 100f;
     public float SlideSpeed { get => slideSpeed; }
     [SerializeField] private float flySpeed = 100f;

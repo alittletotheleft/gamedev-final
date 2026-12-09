@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Player Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   ev_DebrisChange: {fileID: 11400000, guid: 392e1d6f51e2f4543a0d792846d7311c, type: 2}
+  startingPosition: {x: 0, y: 20, z: 0}
   slideSpeed: 50
   flySpeed: 25
   moveSmoothness: 0.25
@@ -49,7 +50,7 @@ MonoBehaviour:
   ballExplosionForceRange: {x: 3, y: 6}
   ballExplosionUpwardsModifierRange: {x: 2, y: 4}
   ballExplosionRadiusRange: {x: 10, y: 20}
-  maxBallExplosionDamageRange: {x: 3, y: 15}
+  maxBallExplosionDamageRange: {x: 1, y: 5}
   ballCooldown: 1
   beamDamage: 1
   beamDamageCooldown: 0.25

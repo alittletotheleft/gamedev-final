@@ -1,14 +1,18 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Sub-managers")]
+    [SerializeField] private LevelLoader levelLoader;
     [SerializeField] private GameUIManager gameUIManager;
 
     [Header("Data")]
     [SerializeField] private GameState gameState;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private SceneReference gameCore;
     [SerializeField] private LevelData defaultLevel;
     [SerializeField] private VoidEvent ev_GameStart;
     [SerializeField] private VoidEvent ev_GameEnd;
@@ -19,8 +23,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        Initialize();
-        StartGame();
+        InitializeLevel();
     }
 
     private void Update()
@@ -29,7 +32,42 @@ public class GameManager : MonoBehaviour
         gameState.CurrentLevelTime -= Time.deltaTime;
     }
 
-    private void Initialize()
+    private void InitializeLevel()
+    {
+        LevelManager levelManager = gameState.TryGetCurrentLevelManager();
+        if (levelManager == null)
+        {
+            // Load a fuckin level
+            StartCoroutine(LoadLevel(defaultLevel, false));
+            return;
+        }
+        InitializeData();
+        StartGame();
+    }
+
+    private IEnumerator LoadLevel(LevelData level, bool unloadCurrent)
+    {
+        EnsureCoreSceneActive();
+        if (unloadCurrent && gameState.CurrentLevel != null)
+        {
+            yield return SceneManager.UnloadSceneAsync(gameState.CurrentLevel.Scene.SceneName);
+            gameState.CurrentLevel = null;
+        }
+        yield return SceneManager.LoadSceneAsync(level.Scene.SceneName, LoadSceneMode.Additive);
+        InitializeData();
+        StartGame();
+    }
+
+    private void EnsureCoreSceneActive()
+    {
+        Scene coreScene = SceneManager.GetSceneByName(gameCore.SceneName);
+        if (coreScene.IsValid() && SceneManager.GetActiveScene() != coreScene)
+        {
+            SceneManager.SetActiveScene(coreScene);
+        }
+    }
+
+    private void InitializeData()
     {
         gameState.Initialize();
         playerStats.Initialize();
@@ -47,11 +85,13 @@ public class GameManager : MonoBehaviour
     private void EndGame()
     {
         ev_GameEnd.Invoke();
+        gameUIManager.GameOver();
         IsRunning = false;
     }
 
     public void Pause(InputAction.CallbackContext context)
     {
+        if (!IsRunning) return;
         if (context.performed)
         {
             if (!IsPaused)
@@ -72,6 +112,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         IsPaused = true;
         gameUIManager.Pause();
+        ev_GamePause.Invoke();
     }
 
     public void OnGameUnpaused()
@@ -79,5 +120,24 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         IsPaused = false;
         gameUIManager.Unpause();
+        ev_GameUnpause.Invoke();
+    }
+
+    public void OnTimeChanged()
+    {
+        if (gameState.CurrentLevelTime <= 0f)
+        {
+            EndGame();
+        }
+    }
+
+    public void OnGameRestarted()
+    {
+        StartCoroutine(LoadLevel(gameState.CurrentLevel, true));
+    }
+
+    public void OnGameExited()
+    {
+        
     }
 }

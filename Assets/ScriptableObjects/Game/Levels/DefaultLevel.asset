@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DefaultLevel
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   scene: {fileID: 11400000, guid: b454c958d7f90fe498820a2a1b169dbf, type: 2}
-  levelTime: 120
+  levelTime: 5
   buildingCountThresholds:
   - 0.6
   - 0.8

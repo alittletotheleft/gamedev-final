@@ -59,7 +59,6 @@ public class GameState : ScriptableObject
         previousLevelTime = currentLevelTime;
         Score = 0;
 
-        // Get buildings inside level
         Transform mapTransform = currentLevelManager.Map.transform;
         int count = 0;
         for (int i = 0; i < mapTransform.childCount; i++)
@@ -73,7 +72,7 @@ public class GameState : ScriptableObject
         maxBuildingCount = count;
     }
 
-    private LevelManager TryGetCurrentLevelManager()
+    public LevelManager TryGetCurrentLevelManager()
     {
         LevelManager currentLevelManager = FindAnyObjectByType<LevelManager>();
         if (currentLevelManager != null)

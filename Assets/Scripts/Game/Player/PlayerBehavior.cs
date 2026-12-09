@@ -5,12 +5,14 @@ using UnityEngine.InputSystem;
 public class PlayerBehavior : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerInput playerInput;
     [SerializeField] private GameObject beam;
     [SerializeField] private GameObject debrisBall;
     private bool isDebrisBallOnCooldown;
 
-    private void Awake()
+    public void Initialize()
     {
+        playerInput.SwitchCurrentActionMap("Player");
         beam.SetActive(false);
         isDebrisBallOnCooldown = false;
     }
@@ -81,5 +83,26 @@ public class PlayerBehavior : MonoBehaviour
     {
         playerStats.Debris += option.value;
         // Debug.Log($"[Player]: Collected {option.value} debris ({playerStats.Debris})");
+    }
+
+    public void OnGameStarted()
+    {
+        Initialize();
+    }
+
+    public void OnGamePaused()
+    {
+        playerInput.SwitchCurrentActionMap("Pause"); 
+    }
+
+    public void OnGameUnpaused()
+    {
+        playerInput.SwitchCurrentActionMap("Player"); 
+        beam.SetActive(false);
+    }
+
+    public void OnGameEnded()
+    {
+        playerInput.SwitchCurrentActionMap("Game Over"); 
     }
 }

@@ -1,7 +1,7 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class GameUIManager : MonoBehaviour
 {
@@ -19,15 +19,16 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private CanvasGroup pauseUI;
     [Space]
     [SerializeField] private CanvasGroup gameOverUI;
-    [Space]
-    [SerializeField] private CanvasGroup levelCompleteUI;
+    [SerializeField] private TMP_Text gameOverScoreValueText;
+    [SerializeField] private TMP_Text gameOverProgressionValueText;
+    [SerializeField] private TMP_Text gameOverFlavorText;
+    [SerializeField] private string[] gameOverFlavorTexts;
 
     public void Initialize()
     {
         gameUI.gameObject.SetActive(true);
         pauseUI.gameObject.SetActive(false);
         gameOverUI.gameObject.SetActive(false);
-        levelCompleteUI.gameObject.SetActive(false);
 
         UpdateScore();
         UpdateTime();
@@ -70,10 +71,16 @@ public class GameUIManager : MonoBehaviour
         pauseUI.gameObject.SetActive(false);
     }
 
-    // public void OnGameStart()
-    // {
-    //     Initialize();
-    // }
+    public void GameOver()
+    {
+        pauseUI.gameObject.SetActive(false);
+        gameUI.gameObject.SetActive(false);
+        gameOverUI.gameObject.SetActive(true);
+        gameOverScoreValueText.SetText($"{gameState.Score:D8}");
+        gameOverProgressionValueText.SetText($"{100 - Mathf.FloorToInt(gameState.BuildingProgression * 100)}%");
+        string randomText = gameOverFlavorTexts[Random.Range(0, gameOverFlavorTexts.Length)];
+        gameOverFlavorText.SetText(randomText);
+    }
 
     public void OnScoreChanged()
     {
@@ -94,9 +101,4 @@ public class GameUIManager : MonoBehaviour
     {
         UpdateLevelProgression();
     }
-
-    // public void OnDebrisCollected(DebrisEventOption option)
-    // {
-    //     UpdateDebris();
-    // }
 }

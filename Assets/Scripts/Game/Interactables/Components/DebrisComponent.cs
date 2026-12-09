@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 public class DebrisComponent : MonoBehaviour
 {
+    [SerializeField] private GameState gameState;
     [SerializeField] private GameObject[] debrisList;
     [SerializeField] private Vector2Int debrisCountRange = new(8, 12);
     [SerializeField] private float explosionForce = 5f;
@@ -35,6 +37,13 @@ public class DebrisComponent : MonoBehaviour
             }
             float explosionRadius = Mathf.Max(bounds.min.x, bounds.min.z, bounds.max.x, bounds.max.z);
             rb.AddExplosionForce(explosionForce, transform.position, explosionRadius, explosionUpwardModifier, ForceMode.Impulse);
+        
+            // Move to level scene for easier unloading
+            Scene currentLevelScene = SceneManager.GetSceneByName(gameState.CurrentLevel.Scene.SceneName);
+            if (currentLevelScene.IsValid() && currentLevelScene.isLoaded)
+            {
+                SceneManager.MoveGameObjectToScene(go, currentLevelScene);
+            }
         }
     }
 }

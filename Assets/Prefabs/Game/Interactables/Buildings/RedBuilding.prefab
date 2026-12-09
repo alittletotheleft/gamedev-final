@@ -429,6 +429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e32820fbdd3010844af08061dcb6c6ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebrisComponent
+  gameState: {fileID: 11400000, guid: 713023ff8707a9c4aa8ae577a5c290cb, type: 2}
   debrisList:
   - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
   debrisCountRange: {x: 8, y: 12}

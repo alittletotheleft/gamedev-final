@@ -22,6 +22,11 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
     private void Awake()
     {
         rigidbody = GetComponent<Rigidbody>();
+    }
+
+    public void Initialize()
+    {
+        rigidbody.position = playerStats.StartingPosition;
         velocity = Vector3.zero;
         speedModifier = 1f;
         degree = 0f;
@@ -94,5 +99,10 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
         }
         speedModifier = b;
         speedModifierCoroutine = null;
+    }
+
+    public void OnGameStarted()
+    {
+        Initialize();
     }
 }
