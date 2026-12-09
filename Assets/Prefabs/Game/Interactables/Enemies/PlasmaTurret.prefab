@@ -906,7 +906,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebrisComponent
   debrisList:
-  - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
+  - {fileID: 3373581578381495843, guid: ba5e4874532c5e84ba7ed55d03fcb0ad, type: 3}
+  - {fileID: 3373581578381495843, guid: b010e2ff03e1f694eae4a8a5a4757dc8, type: 3}
   debrisCountRange: {x: 4, y: 6}
   explosionForce: 5
   explosionUpwardModifier: 3

@@ -430,7 +430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebrisComponent
   debrisList:
-  - {fileID: 3373581578381495843, guid: efa92347b121c7e41b4c70de34a3d57b, type: 3}
+  - {fileID: 3373581578381495843, guid: 41c748ea4c9133d4e8938db0ef206e55, type: 3}
   debrisCountRange: {x: 8, y: 12}
   explosionForce: 5
   explosionUpwardModifier: 3
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScoreComponent
   gameState: {fileID: 11400000, guid: 713023ff8707a9c4aa8ae577a5c290cb, type: 2}
   ev_ScoreChange: {fileID: 11400000, guid: a0804b1b2a3e7b9479723a9db3530473, type: 2}
-  score: 400
+  score: 250
 --- !u!54 &3380771323115066206
 Rigidbody:
   m_ObjectHideFlags: 0

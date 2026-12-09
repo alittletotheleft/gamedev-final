@@ -23,7 +23,7 @@ public class HealthComponent : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void Awake()
     {
         Health = startingHealth;
     }

@@ -1,77 +1,76 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class Debris : MonoBehaviour, IBeamable, IExplodable
+[RequireComponent(typeof(BeamComponent))]
+[RequireComponent(typeof(CollectComponent))]
+public class Debris : MonoBehaviour, IExplodable
 {
-    [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private DebrisEvent ev_DebrisCollect;
-    [SerializeField] private int value;
-    private Rigidbody rigidbody;
-    private Transform target;
-    private Vector3 targetPreviousPosition;
-    private bool isBeamed;
+    [SerializeField] private float lifetime = 30f;
+    private BeamComponent beam;
+    private CollectComponent collect;
+    private Coroutine despawnCoroutine;
+
+    private void Awake()
+    {
+        beam = GetComponent<BeamComponent>();
+        collect = GetComponent<CollectComponent>();
+        despawnCoroutine = null;
+    }
 
     private void Start()
     {
-        rigidbody = GetComponent<Rigidbody>();
-        rigidbody.useGravity = true;
-        target = null;
-        targetPreviousPosition = Vector3.zero;
-        isBeamed = false;
+        despawnCoroutine = StartCoroutine(Despawn());
     }
 
-    private void FixedUpdate()
+    private void OnEnable()
     {
-        if (isBeamed)
-            Beam();
-        if (target != null)
-            targetPreviousPosition = target.position;
-
+        beam.Beamed += OnBeamed;
+        beam.Unbeamed += OnUnbeamed;
     }
 
-    private void Beam()
+    private void OnDisable()
     {
-        if (target == null) return;
-        Vector3 targetPointDirection = target.position - transform.position;
-        if (targetPreviousPosition == Vector3.zero)
-            targetPreviousPosition = target.position;
-        Vector3 targetMoveDirection = target.position - targetPreviousPosition;
-        Vector3 movement;
-        if (playerStats.UseBeamPullForce)
-            movement = (targetPointDirection.normalized * playerStats.BeamForce) + (targetMoveDirection * playerStats.BeamPullForce);
-        else
-            movement = targetPointDirection.normalized * playerStats.BeamForce;
-        // rigidbody.linearVelocity = movement;
-        rigidbody.AddForce(movement, ForceMode.Acceleration);
-        // Debug.Log($"[{gameObject.name}]: {targetPointDirection.normalized}, {targetMoveDirection.normalized}");
-    }
-
-    public void StartBeam(Transform point)
-    {
-        target = point;
-        isBeamed = true;
-        rigidbody.useGravity = false;
-    }
-
-    public void StopBeam()
-    {
-        isBeamed = false;
-        rigidbody.useGravity = true;
-        // rigidbody.linearVelocity = Vector3.zero;
+        beam.Beamed -= OnBeamed;
+        beam.Unbeamed -= OnUnbeamed;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Chute"))
         {
-            Collect();
+            Die();
         }
     }
 
-    public void Collect()
+    private void Die()
     {
-        ev_DebrisCollect.Invoke(new DebrisEventOption { value = value });
-        // Destroy self (sfx, particles)
+        collect.Collect();
         Destroy(gameObject);
+    }
+
+    private IEnumerator Despawn()
+    {
+        yield return new WaitForSeconds(lifetime);
+        Destroy(gameObject);
+    }
+    
+    public void OnBeamed()
+    {
+        if (despawnCoroutine != null)
+        {
+            StopCoroutine(despawnCoroutine);
+        }
+        despawnCoroutine = null;
+    }
+
+    public void OnUnbeamed()
+    {
+        if (despawnCoroutine != null)
+        {
+            StopCoroutine(despawnCoroutine);
+            despawnCoroutine = null;
+        }
+        despawnCoroutine = StartCoroutine(Despawn());
     }
 }

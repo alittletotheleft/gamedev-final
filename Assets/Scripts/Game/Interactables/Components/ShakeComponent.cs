@@ -11,7 +11,7 @@ public class ShakeComponent : MonoBehaviour
     private Vector3 originalPosition;
     private Coroutine shakeCoroutine;
 
-    private void Start()
+    private void Awake()
     {
         originalPosition = transform.position;
     }

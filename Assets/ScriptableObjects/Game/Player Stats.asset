@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Player Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   ev_DebrisChange: {fileID: 11400000, guid: 392e1d6f51e2f4543a0d792846d7311c, type: 2}
-  slideSpeed: 35
-  flySpeed: 20
+  slideSpeed: 50
+  flySpeed: 25
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 50}
   maxFovs: {x: 22, y: 40}
