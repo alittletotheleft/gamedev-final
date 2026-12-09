@@ -399,8 +399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3599e02ccf3364a925c74a89f2fa55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  startingHealth: 9
-  maxHealth: 9
+  startingHealth: 6
+  maxHealth: 6
   ev_HealthChanged: {fileID: 11400000, guid: ab18695d0b524cb41bf8470cde577d5d, type: 2}
   deathResponse:
     m_PersistentCalls:
@@ -432,8 +432,8 @@ MonoBehaviour:
   debrisList:
   - {fileID: 3373581578381495843, guid: 41c748ea4c9133d4e8938db0ef206e55, type: 3}
   debrisCountRange: {x: 8, y: 12}
-  explosionForce: 5
-  explosionUpwardModifier: 3
+  explosionForce: 3
+  explosionUpwardModifier: 2
 --- !u!114 &6916432072402792475
 MonoBehaviour:
   m_ObjectHideFlags: 0

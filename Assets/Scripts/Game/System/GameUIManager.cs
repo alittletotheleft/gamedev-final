@@ -40,9 +40,10 @@ public class GameUIManager : MonoBehaviour
 
     private void UpdateLevelProgression()
     {
+        // Debug.Log($"[GameUI]: {gameState.BuildingCount}, {gameState.MaxBuildingCount}, {gameState.BuildingProgression}");
+        levelProgressionText.SetText($"{100 - Mathf.FloorToInt(gameState.BuildingProgression * 100)}%");
         levelProgressionSlider.value = gameState.MaxBuildingCount - gameState.BuildingCount;
         levelProgressionSlider.maxValue = gameState.MaxBuildingCount;
-        levelProgressionText.SetText($"{100 - Mathf.FloorToInt(gameState.BuildingProgression * 100)}%");
     }
 
     private void UpdateDebris()

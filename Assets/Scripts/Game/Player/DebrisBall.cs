@@ -45,7 +45,7 @@ public class DebrisBall : MonoBehaviour
                 Rigidbody rigidbody = col.attachedRigidbody;
                 if (rigidbody != null)
                 {
-                    Debug.Log($"> {col.gameObject.name}'s rigidbody: {rigidbody.gameObject.name}");
+                    // Debug.Log($"> {col.gameObject.name}'s rigidbody: {rigidbody.gameObject.name}");
                     if (!rigidbody.TryGetComponent(out IExplodable explodable)) continue;
                     rigidbody.AddExplosionForce(
                         actualExplosionForce,

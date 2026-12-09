@@ -52,9 +52,9 @@ public class GameState : ScriptableObject
             Debug.LogError("[Game] ERROR: Could not find current level manager. Help");
         }
 
-        CurrentLevel = currentLevelManager.Level;
-        CurrentLevelTime = CurrentLevel.LevelTime;
-        previousLevelTime = CurrentLevelTime;
+        currentLevel = currentLevelManager.Level;
+        currentLevelTime = CurrentLevel.LevelTime;
+        previousLevelTime = currentLevelTime;
         Score = 0;
 
         // Get buildings inside level
@@ -67,8 +67,9 @@ public class GameState : ScriptableObject
                 count++;
             }
         }
-        BuildingCount = count;
-        MaxBuildingCount = count;
+        buildingCount = count;
+        maxBuildingCount = count;
+        // Debug.Log($"[GameState]: {mapTransform.childCount}, {BuildingCount}, {MaxBuildingCount}, {BuildingProgression}");
 
         IsGameRunning = false;
     }

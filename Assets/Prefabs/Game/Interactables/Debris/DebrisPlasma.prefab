@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8782406603460836095}
   - component: {fileID: 8731648667359496689}
   m_Layer: 8
-  m_Name: DebrisBlack
+  m_Name: DebrisPlasma
   m_TagString: Debris
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89,36 +89,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeamComponent
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
-  beamed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9164595396388683044}
-        m_TargetAssemblyTypeName: Debris, Assembly-CSharp
-        m_MethodName: OnBeamed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  unbeamed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9164595396388683044}
-        m_TargetAssemblyTypeName: Debris, Assembly-CSharp
-        m_MethodName: OnUnbeamed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &8731648667359496689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,7 +102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectComponent
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
-  value: 1
+  value: 2
 --- !u!1 &8489481094033896912
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,7 +170,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9549d44ee7ccaf2468ecdc563de67265, type: 2}
+  - {fileID: 2100000, guid: 6bc2c9ec54c0c5e45a4326e72a2fc831, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

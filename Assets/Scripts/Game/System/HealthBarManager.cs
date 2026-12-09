@@ -28,7 +28,7 @@ public class HealthBarManager : MonoBehaviour
             healthBar = CreateHealthBar(option.obj);
             healthBar.UpdateHealth(option.value, option.maxValue);
             healthBarDict.Add(option.obj, healthBar);
-            Debug.Log($"[{name}] Added new health bar for {option.obj.name}.");
+            // Debug.Log($"[{name}] Added new health bar for {option.obj.name}.");
         }
         else
         {
@@ -41,7 +41,7 @@ public class HealthBarManager : MonoBehaviour
             }
             else
             {
-                Debug.Log($"[{name}] Retrieved already-initialized health bar for {option.obj.name}.");
+                // Debug.Log($"[{name}] Retrieved already-initialized health bar for {option.obj.name}.");
             }
         }
         healthBar.UpdateHealth(option.value, option.maxValue);

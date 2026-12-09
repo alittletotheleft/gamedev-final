@@ -84,9 +84,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaTurretGun
   bullet: {fileID: 2165944839361370821, guid: e2ad063ad08fb0946ab3bffe137d3e39, type: 3}
   bulletOption:
-    moveSpeed: 100
+    moveSpeed: 150
     lifetime: 5
-    slowIntensity: 0.5
+    slowIntensity: 0.35
     slowDuration: 1.25
     mask:
       serializedVersion: 2
@@ -94,7 +94,7 @@ MonoBehaviour:
   barrels:
   - {fileID: 5566716277075340164}
   - {fileID: 4168652921348784770}
-  fireCooldownTime: 2
+  fireCooldownTime: 1.5
   rotateIdleSpeed: 50
 --- !u!1 &3725603724038371711
 GameObject:
@@ -875,8 +875,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3599e02ccf3364a925c74a89f2fa55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  startingHealth: 12
-  maxHealth: 12
+  startingHealth: 8
+  maxHealth: 8
   ev_HealthChanged: {fileID: 11400000, guid: ab18695d0b524cb41bf8470cde577d5d, type: 2}
   deathResponse:
     m_PersistentCalls:
@@ -907,8 +907,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebrisComponent
   debrisList:
   - {fileID: 3373581578381495843, guid: ba5e4874532c5e84ba7ed55d03fcb0ad, type: 3}
-  - {fileID: 3373581578381495843, guid: b010e2ff03e1f694eae4a8a5a4757dc8, type: 3}
-  debrisCountRange: {x: 4, y: 6}
+  debrisCountRange: {x: 6, y: 8}
   explosionForce: 5
   explosionUpwardModifier: 3
 --- !u!114 &8428229887663529367

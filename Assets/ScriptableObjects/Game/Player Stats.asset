@@ -45,14 +45,14 @@ MonoBehaviour:
     m_RotationOrder: 4
   cameraDutchIntensity: 5
   cameraDutchFrequency: 800
-  maxDebris: 15
+  maxDebris: 6
   ballExplosionForceRange: {x: 3, y: 6}
   ballExplosionUpwardsModifierRange: {x: 2, y: 4}
   ballExplosionRadiusRange: {x: 10, y: 20}
-  maxBallExplosionDamageRange: {x: 1, y: 10}
+  maxBallExplosionDamageRange: {x: 3, y: 15}
   ballCooldown: 1
   beamDamage: 1
   beamDamageCooldown: 0.25
-  beamForce: 25
+  beamForce: 40
   useBeamPullForce: 0
   beamPullForce: 120
