@@ -16,12 +16,19 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private TMP_Text debrisText;
     [SerializeField] private Slider debrisSlider;
     [Space]
+    [SerializeField] private CanvasGroup pauseUI;
+    [Space]
     [SerializeField] private CanvasGroup gameOverUI;
     [Space]
     [SerializeField] private CanvasGroup levelCompleteUI;
 
-    private void Initialize()
+    public void Initialize()
     {
+        gameUI.gameObject.SetActive(true);
+        pauseUI.gameObject.SetActive(false);
+        gameOverUI.gameObject.SetActive(false);
+        levelCompleteUI.gameObject.SetActive(false);
+
         UpdateScore();
         UpdateTime();
         UpdateLevelProgression();
@@ -53,10 +60,20 @@ public class GameUIManager : MonoBehaviour
         debrisSlider.maxValue = playerStats.MaxDebris;
     }
 
-    public void OnGameStart()
+    public void Pause()
     {
-        Initialize();
+        pauseUI.gameObject.SetActive(true);
     }
+
+    public void Unpause()
+    {
+        pauseUI.gameObject.SetActive(false);
+    }
+
+    // public void OnGameStart()
+    // {
+    //     Initialize();
+    // }
 
     public void OnScoreChanged()
     {

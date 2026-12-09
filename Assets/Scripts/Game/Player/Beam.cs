@@ -16,6 +16,7 @@ public class Beam : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (GameManager.IsPaused) return;
         IDamageable damageable = other.GetComponent<IDamageable>();
         if (damageable != null)
         {
@@ -28,6 +29,7 @@ public class Beam : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (GameManager.IsPaused) return;
         Rigidbody rb = other.attachedRigidbody;
         if (rb == null) return;
 
@@ -40,6 +42,7 @@ public class Beam : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (GameManager.IsPaused) return;
         Rigidbody rb = other.attachedRigidbody;
         if (rb == null) return;
         
@@ -55,6 +58,7 @@ public class Beam : MonoBehaviour
     // Welp
     private void OnDisable()
     {
+        if (GameManager.IsPaused) return;
         if (beamed == null || beamed.Count == 0) return;
         beamed.RemoveWhere(beamable => (beamable as Object) == null);
         foreach (IBeamable beamable in beamed)

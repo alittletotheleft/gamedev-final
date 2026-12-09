@@ -26,6 +26,7 @@ public class PlasmaTurretGun : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.IsPaused) return;
         if (target == null)
             Idle();
         else

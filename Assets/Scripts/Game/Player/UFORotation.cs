@@ -7,6 +7,7 @@ public class UFORotation : MonoBehaviour
     
     private void Update()
     {
+        if (GameManager.IsPaused) return;
         transform.Rotate(new Vector3(0, rotationSpeed, 0) * Time.deltaTime);
     }
 }

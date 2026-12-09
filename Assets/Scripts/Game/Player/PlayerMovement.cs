@@ -29,6 +29,8 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
 
     private void FixedUpdate()
     {
+        if (GameManager.IsPaused) return;
+        
         float fly = inputFly.y * playerStats.FlySpeed * speedModifier;
         Vector3 movement = new(
             inputSlide.x * playerStats.SlideSpeed * speedModifier, fly, inputSlide.y * playerStats.SlideSpeed * speedModifier
@@ -45,6 +47,8 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
 
     private void LateUpdate()
     {
+        if (GameManager.IsPaused) return;
+        
         float value = (rigidbody.position.y - playerStats.HeightClamps.x) / (playerStats.HeightClamps.y - playerStats.HeightClamps.x);
         playerCamera.Lens.OrthographicSize = Mathf.Lerp(playerStats.MaxFovs.x, playerStats.MaxFovs.y, playerStats.CameraSmoothnessCurve.Evaluate(value));
         playerCameraOffset.Offset.y = Mathf.Lerp(playerStats.MaxViewOffsets.x, playerStats.MaxViewOffsets.y, playerStats.CameraSmoothnessCurve.Evaluate(value)); ;

@@ -28,6 +28,7 @@ public class ShakeComponent : MonoBehaviour
 
     public void Shake()
     {
+        if (GameManager.IsPaused) return;
         if (shakeCoroutine != null)
         {
             StopCoroutine(shakeCoroutine);

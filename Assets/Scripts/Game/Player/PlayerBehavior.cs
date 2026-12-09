@@ -17,6 +17,7 @@ public class PlayerBehavior : MonoBehaviour
 
     public void Beam(InputAction.CallbackContext context)
     {
+        if (GameManager.IsPaused) return;
         if (context.started)
         {
             beam.SetActive(true);
@@ -29,6 +30,7 @@ public class PlayerBehavior : MonoBehaviour
 
     public void Primary(InputAction.CallbackContext context)
     {
+        if (GameManager.IsPaused) return;
         if (context.started)
         {
             // Debug.Log("[Player]: Primary started");
@@ -42,7 +44,7 @@ public class PlayerBehavior : MonoBehaviour
 
     public void Secondary(InputAction.CallbackContext context)
     {
-
+        if (GameManager.IsPaused) return;
     }
 
     public void SpawnDebrisBall()

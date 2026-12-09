@@ -40,8 +40,10 @@ public class GameState : ScriptableObject
     private int buildingCount;
     public int BuildingCount { get => buildingCount; set { buildingCount = Mathf.Clamp(value, 0, maxBuildingCount); } }
     public float BuildingProgression { get => (float)buildingCount / maxBuildingCount; }
-    private bool isGameRunning;
-    public bool IsGameRunning { get => isGameRunning; set { isGameRunning = value; } }
+    // private bool isGameRunning;
+    // public bool IsGameRunning { get => isGameRunning; set { isGameRunning = value; } }
+    // private bool isGamePaused;
+    // public bool IsGamePaused { get => isGamePaused; set { isGamePaused = value; } }
 
     public void Initialize()
     {
@@ -69,9 +71,6 @@ public class GameState : ScriptableObject
         }
         buildingCount = count;
         maxBuildingCount = count;
-        // Debug.Log($"[GameState]: {mapTransform.childCount}, {BuildingCount}, {MaxBuildingCount}, {BuildingProgression}");
-
-        IsGameRunning = false;
     }
 
     private LevelManager TryGetCurrentLevelManager()

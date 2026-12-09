@@ -6,7 +6,7 @@ public class HealthBarManager : MonoBehaviour
     [SerializeField] private GameObject healthBarObject;
     private Dictionary<Transform, HealthBar> healthBarDict;
 
-    private void Start()
+    private void Awake()
     {
         healthBarDict = new();
     }

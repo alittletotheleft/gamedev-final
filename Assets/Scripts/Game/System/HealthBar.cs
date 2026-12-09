@@ -29,6 +29,8 @@ public class HealthBar : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GameManager.IsPaused) return;
+        
         time += Time.deltaTime;
         if (time > lifetime || target == null)
         {
