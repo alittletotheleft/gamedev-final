@@ -7,6 +7,8 @@ public class PlasmaTurretGun : MonoBehaviour
     [SerializeField] private EnemyBulletOption bulletOption = new() {
         moveSpeed = 50f,
         lifetime = 5f,
+        slowIntensity = 0.5f,
+        slowDuration = 1.25f,
         mask = new LayerMask(),
     };
     [SerializeField] private Transform[] barrels;

@@ -68,14 +68,14 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
         inputFly = context.ReadValue<Vector2>();
     }
 
-    public void ModifySpeed(float modifier)
+    public void ModifySpeed(float modifier, float duration)
     {
         if (speedModifierCoroutine != null)
         {
             StopCoroutine(speedModifierCoroutine);
             speedModifierCoroutine = null;
         }
-        speedModifierCoroutine = StartCoroutine(ModifySpeedCoroutine(modifier, 1f, 2f));
+        speedModifierCoroutine = StartCoroutine(ModifySpeedCoroutine(modifier, 1f, duration));
     }
 
     private IEnumerator ModifySpeedCoroutine(float a, float b, float duration)

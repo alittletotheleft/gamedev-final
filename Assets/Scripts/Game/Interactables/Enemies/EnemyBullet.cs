@@ -7,6 +7,8 @@ public struct EnemyBulletOption
 {
     public float moveSpeed;
     public float lifetime;
+    public float slowIntensity;
+    public float slowDuration;
     public LayerMask mask;
 }
 
@@ -34,7 +36,7 @@ public class EnemyBullet : MonoBehaviour
             // if (rigidbody.CompareTag("Player"))
             if (rigidbody.TryGetComponent(out ISpeedModifiable speedModifiable))
             {
-                speedModifiable.ModifySpeed(0.25f);
+                speedModifiable.ModifySpeed(enemyBulletOption.slowIntensity, enemyBulletOption.slowDuration);
             }
             Die();
         }

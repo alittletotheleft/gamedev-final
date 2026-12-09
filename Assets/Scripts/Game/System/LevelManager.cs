@@ -9,6 +9,6 @@ public class LevelManager : MonoBehaviour
     
     private void Start()
     {
-        map.transform.eulerAngles = new(0f, 45f, 0f);
+        map.transform.eulerAngles = new(0f, -45f, 0f);
     }
 }

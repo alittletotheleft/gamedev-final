@@ -15,9 +15,9 @@ MonoBehaviour:
   slideSpeed: 35
   flySpeed: 20
   moveSmoothness: 0.25
-  heightClamps: {x: 8, y: 32}
-  maxFovs: {x: 20, y: 32}
-  maxViewOffsets: {x: -3, y: -12}
+  heightClamps: {x: 8, y: 50}
+  maxFovs: {x: 22, y: 40}
+  maxViewOffsets: {x: -3, y: -15}
   cameraSmoothnessCurve:
     serializedVersion: 2
     m_Curve:
