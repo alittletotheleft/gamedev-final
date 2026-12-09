@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
     private Coroutine speedModifierCoroutine;
     private float degree;
 
-    private void Start()
+    private void Awake()
     {
         rigidbody = GetComponent<Rigidbody>();
         velocity = Vector3.zero;

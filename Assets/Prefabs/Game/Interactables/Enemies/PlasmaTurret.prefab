@@ -823,6 +823,7 @@ GameObject:
   - component: {fileID: 3131769747104203657}
   - component: {fileID: 1280585301950948543}
   - component: {fileID: 8428229887663529367}
+  - component: {fileID: 1736443216116065116}
   - component: {fileID: 683105534633369194}
   - component: {fileID: 392764655405856959}
   m_Layer: 8
@@ -947,6 +948,21 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   shakeDuration: 0.35
+--- !u!114 &1736443216116065116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4237257175403529005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca83fc27d5da414abf21cca63a86ad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreComponent
+  gameState: {fileID: 11400000, guid: 713023ff8707a9c4aa8ae577a5c290cb, type: 2}
+  ev_ScoreChange: {fileID: 11400000, guid: a0804b1b2a3e7b9479723a9db3530473, type: 2}
+  score: 800
 --- !u!54 &683105534633369194
 Rigidbody:
   m_ObjectHideFlags: 0

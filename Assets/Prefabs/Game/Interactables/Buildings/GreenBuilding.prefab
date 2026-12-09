@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 3726682275797854766}
   - component: {fileID: 2112118995457318945}
   - component: {fileID: 6916432072402792475}
+  - component: {fileID: 5304984734851328819}
   - component: {fileID: 3380771323115066206}
   - component: {fileID: 9205601664631832565}
   m_Layer: 8
@@ -384,6 +385,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca421ff175813dd4892554e9f2c050a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
+  gameState: {fileID: 11400000, guid: 713023ff8707a9c4aa8ae577a5c290cb, type: 2}
+  ev_BuildingDestroy: {fileID: 11400000, guid: 442ba08b557e261409f7660528403ae7, type: 2}
 --- !u!114 &3726682275797854766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -469,6 +472,21 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   shakeDuration: 0.35
+--- !u!114 &5304984734851328819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2370381055013265852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca83fc27d5da414abf21cca63a86ad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreComponent
+  gameState: {fileID: 11400000, guid: 713023ff8707a9c4aa8ae577a5c290cb, type: 2}
+  ev_ScoreChange: {fileID: 11400000, guid: a0804b1b2a3e7b9479723a9db3530473, type: 2}
+  score: 400
 --- !u!54 &3380771323115066206
 Rigidbody:
   m_ObjectHideFlags: 0

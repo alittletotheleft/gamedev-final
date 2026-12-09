@@ -4,12 +4,17 @@ using UnityEngine;
 [RequireComponent(typeof(HealthComponent))]
 [RequireComponent(typeof(DebrisComponent))]
 [RequireComponent(typeof(ShakeComponent))]
+[RequireComponent(typeof(ScoreComponent))]
 public class Building : MonoBehaviour, IDamageable
 {
+    [SerializeField] private GameState gameState;
     private Collider mainCollider;
     private HealthComponent health;
     private DebrisComponent debris;
     private ShakeComponent shake;
+    private ScoreComponent score;
+
+    [SerializeField] private BuildingEvent ev_BuildingDestroy;
 
     private void Awake()
     {
@@ -17,11 +22,11 @@ public class Building : MonoBehaviour, IDamageable
         health = GetComponent<HealthComponent>();
         debris = GetComponent<DebrisComponent>();
         shake = GetComponent<ShakeComponent>();
+        score = GetComponent<ScoreComponent>();
     }
 
     public void Damage(int value)
     {
-        // health.Health -= value;
         health.Damage(value);
         shake.Shake();
     }
@@ -29,6 +34,9 @@ public class Building : MonoBehaviour, IDamageable
     public void Die()
     {
         debris.SpawnDebris(mainCollider.bounds);
+        score.Increment();
+        gameState.BuildingCount--;
+        ev_BuildingDestroy.Invoke(new BuildingEventOption {});
         Destroy(gameObject);
     }
 }

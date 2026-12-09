@@ -5,6 +5,7 @@ using UnityEngine;
 public struct DebrisEventOption
 {
     public int value;
+    public int score;
 }
 
 [CreateAssetMenu(fileName = "New Debris Event", menuName = "ScriptableObjects/Events/Debris Event")]

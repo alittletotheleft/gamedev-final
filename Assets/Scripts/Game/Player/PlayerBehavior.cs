@@ -9,11 +9,9 @@ public class PlayerBehavior : MonoBehaviour
     [SerializeField] private GameObject debrisBall;
     private bool isDebrisBallOnCooldown;
 
-    private void Start()
+    private void Awake()
     {
         beam.SetActive(false);
-        playerStats.IsBeamDamageOnCooldown = false;
-        playerStats.Debris = 0;
         isDebrisBallOnCooldown = false;
     }
 

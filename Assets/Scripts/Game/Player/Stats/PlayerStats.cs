@@ -4,6 +4,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Player Stats", menuName = "ScriptableObjects/Data/Player Stats")]
 public class PlayerStats : ScriptableObject
 {
+    [Header("Events")]
+    [SerializeField] private VoidEvent ev_DebrisChange;
+    
     [Header("Movement")]
     [SerializeField] private float slideSpeed = 100f;
     public float SlideSpeed { get => slideSpeed; }
@@ -18,7 +21,7 @@ public class PlayerStats : ScriptableObject
     public Vector2 MaxFovs { get => maxFovs; }
     [SerializeField] private Vector2 maxViewOffsets = new(-3f, -7f);
     public Vector2 MaxViewOffsets { get => maxViewOffsets; }
-    [SerializeField] private AnimationCurve cameraSmoothnessCurve = AnimationCurve.Linear(0f,0f,1f,1f);
+    [SerializeField] private AnimationCurve cameraSmoothnessCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
     public AnimationCurve CameraSmoothnessCurve { get => cameraSmoothnessCurve; }
     [SerializeField] private float cameraDutchIntensity = 8f;
     public float CameraDutchIntensity { get => cameraDutchIntensity; }
@@ -31,8 +34,16 @@ public class PlayerStats : ScriptableObject
     [SerializeField] private int maxDebris = 15;
     public int MaxDebris { get => maxDebris; }
     private int debris;
-    public int Debris { get => debris; set { debris = Mathf.Clamp(value, 0, maxDebris); } }
-    
+    public int Debris
+    {
+        get => debris;
+        set
+        {
+            debris = Mathf.Clamp(value, 0, maxDebris);
+            ev_DebrisChange.Invoke();
+        }
+    }
+
     [Header("Debris Ball")]
     [SerializeField] private Vector2 ballExplosionForceRange = new(3f, 15f);
     public Vector2 BallExplosionForceRange { get => ballExplosionForceRange; }
@@ -60,4 +71,10 @@ public class PlayerStats : ScriptableObject
     public bool UseBeamPullForce { get => useBeamPullForce; }
     [SerializeField] private float beamPullForce = 50f;
     public float BeamPullForce { get => beamPullForce; }
+
+    public void Initialize()
+    {
+        Debris = 0;
+        IsBeamDamageOnCooldown = false;
+    }
 }

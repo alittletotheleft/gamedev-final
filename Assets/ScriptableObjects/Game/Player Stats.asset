@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 252fd97f51e6ce045b007a3ec701d95b, type: 3}
   m_Name: Player Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  ev_DebrisChange: {fileID: 11400000, guid: 392e1d6f51e2f4543a0d792846d7311c, type: 2}
   slideSpeed: 35
   flySpeed: 20
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 50}
   maxFovs: {x: 22, y: 40}
-  maxViewOffsets: {x: -3, y: -15}
+  maxViewOffsets: {x: -3, y: -13}
   cameraSmoothnessCurve:
     serializedVersion: 2
     m_Curve:

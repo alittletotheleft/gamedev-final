@@ -3,52 +3,39 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameState gameState;
+    [SerializeField] private PlayerStats playerStats;
     [SerializeField] private LevelData defaultLevel;
+    [SerializeField] private VoidEvent ev_GameStart;
+    [SerializeField] private VoidEvent ev_TimeChange;
+    // private int previousTime;
 
     private void Start()
     {
-        InitializeGameState();
+        Initialize();
+        StartGame();
     }
 
     private void Update()
     {
+        if (!gameState.IsGameRunning) return;
         gameState.CurrentLevelTime -= Time.deltaTime;
-        // Debug.Log($"[Game]: Time left: {Mathf.CeilToInt(gameState.CurrentLevelTime) / 60:D1}:{Mathf.CeilToInt(gameState.CurrentLevelTime) % 60:D2} ({gameState.CurrentLevelTime})");
+        // if (Mathf.CeilToInt(gameState.CurrentLevelTime) != previousTime)
+        // {
+        //     ev_TimeChange.Invoke();
+        //     previousTime = Mathf.CeilToInt(gameState.CurrentLevelTime);
+        // }
     }
 
-    private void InitializeGameState()
+    private void Initialize()
     {
-        // Find current level
-        LevelManager currentLevelManager = TryGetCurrentLevelManager();
-        if (currentLevelManager == null)
-        {
-            Debug.LogError("[Game] ERROR: Could not find current level manager. Help");
-        }
-        
-        gameState.CurrentLevel = currentLevelManager.Level;
-        gameState.CurrentLevelTime = gameState.CurrentLevel.LevelTime;
-        
-        // Get buildings inside level
-        Transform mapTransform = currentLevelManager.Map.transform;
-        int count = 0;
-        for (int i = 0; i < mapTransform.childCount; i++)
-        {
-            if (mapTransform.GetChild(i).CompareTag("Building"))
-            {
-                count++;
-            }
-        }
-        gameState.BuildingCount = count;
-        Debug.Log($"building count {gameState.BuildingCount}");
+        gameState.Initialize();
+        playerStats.Initialize();
+        // previousTime = Mathf.CeilToInt(gameState.CurrentLevelTime);
     }
 
-    private LevelManager TryGetCurrentLevelManager()
+    private void StartGame()
     {
-        LevelManager currentLevelManager = FindAnyObjectByType<LevelManager>();
-        if (currentLevelManager != null)
-        {
-            return currentLevelManager;
-        }
-        return null;
+        ev_GameStart.Invoke();
+        gameState.IsGameRunning = true;
     }
 }

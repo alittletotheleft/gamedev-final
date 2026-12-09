@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dbd884f031d2ae41ba902a301f77fee, type: 3}
   m_Name: Game State
   m_EditorClassIdentifier: Assembly-CSharp::GameState
-  levelTime: 120
+  ev_TimeChange: {fileID: 11400000, guid: f4a1971ecb4dc604a9f6a370c34614e8, type: 2}
+  ev_ScoreChange: {fileID: 11400000, guid: a0804b1b2a3e7b9479723a9db3530473, type: 2}
