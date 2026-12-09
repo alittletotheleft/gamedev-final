@@ -398,6 +398,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   startingHealth: 25
   maxHealth: 25
+  ev_HealthChanged: {fileID: 11400000, guid: ab18695d0b524cb41bf8470cde577d5d, type: 2}
   deathResponse:
     m_PersistentCalls:
       m_Calls:

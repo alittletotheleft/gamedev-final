@@ -45,6 +45,12 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Game
+    uniqueID: 280567899
+    locked: 0
+  - name: Health
+    uniqueID: 3986397439
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

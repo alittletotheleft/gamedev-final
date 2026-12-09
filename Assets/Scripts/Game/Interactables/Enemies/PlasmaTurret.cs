@@ -21,7 +21,8 @@ public class PlasmaTurret : MonoBehaviour, IDamageable
 
     public void Damage(int value)
     {
-        health.Health -= Mathf.Abs(value);
+        // health.Health -= Mathf.Abs(value);
+        health.Damage(value);
         shake.Shake();
     }
 

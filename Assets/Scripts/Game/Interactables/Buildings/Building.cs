@@ -21,7 +21,8 @@ public class Building : MonoBehaviour, IDamageable
 
     public void Damage(int value)
     {
-        health.Health -= value;
+        // health.Health -= value;
+        health.Damage(value);
         shake.Shake();
     }
 

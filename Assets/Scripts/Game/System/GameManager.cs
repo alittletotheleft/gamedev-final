@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         gameState.CurrentLevelTime -= Time.deltaTime;
-        Debug.Log($"[Game]: Time left: {Mathf.CeilToInt(gameState.CurrentLevelTime) / 60:D1}:{Mathf.CeilToInt(gameState.CurrentLevelTime) % 60:D2} ({gameState.CurrentLevelTime})");
+        // Debug.Log($"[Game]: Time left: {Mathf.CeilToInt(gameState.CurrentLevelTime) / 60:D1}:{Mathf.CeilToInt(gameState.CurrentLevelTime) % 60:D2} ({gameState.CurrentLevelTime})");
     }
 
     private void InitializeGameState()
