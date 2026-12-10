@@ -1226,7 +1226,7 @@ GameObject:
   - component: {fileID: 353534432}
   - component: {fileID: 353534431}
   m_Layer: 5
-  m_Name: Versioning
+  m_Name: VersionText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1248,9 +1248,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -324, y: 263}
+  m_AnchoredPosition: {x: -584.07996, y: 263}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 1, y: 1}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &353534431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1285,7 +1285,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: JAM BUILD - 0.1.0
+  m_text: <version>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4708,6 +4708,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   ev_SceneLoad: {fileID: 11400000, guid: 0fe6582550073434a95a92cc84363dd0, type: 2}
   gameCoreScene: {fileID: 11400000, guid: f2f182a8f8799f6468cb41d966098104, type: 2}
+  versionText: {fileID: 353534432}
 --- !u!1 &1976280126
 GameObject:
   m_ObjectHideFlags: 0

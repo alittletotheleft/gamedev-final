@@ -1,9 +1,16 @@
 using UnityEngine;
+using TMPro;
 
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] private SceneEvent ev_SceneLoad;
     [SerializeField] private SceneReference gameCoreScene;
+    [SerializeField] private TMP_Text versionText;
+
+    private void Start()
+    {
+        versionText.SetText($"{Application.version}");
+    }
 
     public void OnPlayed()
     {
