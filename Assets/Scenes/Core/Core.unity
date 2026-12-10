@@ -241,6 +241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1059243121}
   - component: {fileID: 1059243122}
+  - component: {fileID: 1059243123}
   m_Layer: 0
   m_Name: SceneLoader
   m_TagString: Untagged
@@ -277,6 +278,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
   coreScene: {fileID: 11400000, guid: d53497e98891ceb4c985d5de5d16e396, type: 2}
   defaultScene: {fileID: 11400000, guid: 6ff5626458f49624996aee4fb68e9d5f, type: 2}
+--- !u!114 &1059243123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059243120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76838c45a7ab4cc4a9e541576721b3ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneEventListener
+  _event: {fileID: 11400000, guid: 0fe6582550073434a95a92cc84363dd0, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1059243122}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: OnSceneLoad
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1753658863
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private VoidEvent ev_GameEnd;
     [SerializeField] private VoidEvent ev_GamePause;
     [SerializeField] private VoidEvent ev_GameUnpause;
+    [SerializeField] private SceneEvent ev_SceneLoad;
+    [SerializeField] private SceneReference mainMenuScene;
     public static bool IsRunning { get; private set; }
     public static bool IsPaused { get; private set; }
 
@@ -138,6 +140,9 @@ public class GameManager : MonoBehaviour
 
     public void OnGameExited()
     {
-        
+        ev_SceneLoad.Invoke(new SceneEventOption {
+            sceneReference = mainMenuScene,
+            setActive = true
+        });
     }
 }

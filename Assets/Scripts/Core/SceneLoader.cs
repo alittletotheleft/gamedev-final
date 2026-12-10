@@ -55,7 +55,7 @@ public class SceneLoader : MonoBehaviour
         EnsureCoreActiveScene();
         Debug.Log($"{name}: Unloading all scenes...");
         yield return StartCoroutine(UnloadAllScenes());
-        Debug.Log($"{name}: Loading new scene \"options.sceneReference.SceneName\"...");
+        Debug.Log($"{name}: Loading new scene \"{options.sceneReference.SceneName}\"...");
         yield return SceneManager.LoadSceneAsync(options.sceneReference.SceneName, LoadSceneMode.Additive);
 
         isLoading = false;

@@ -2991,6 +2991,63 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1001 &1246998563
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 995.54083
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 487.0955
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690121289052923558, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628151427704257384, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
+      propertyPath: m_Name
+      value: CoreBootstrapper
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6290eff5433e21744b2bf61ee77f65c3, type: 3}
 --- !u!1 &1304872978
 GameObject:
   m_ObjectHideFlags: 0
@@ -5211,9 +5268,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: OnGameUnpaused
+      - m_Target: {fileID: 1905651408}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: OnPlayed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5265,6 +5322,7 @@ CanvasRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1246998563}
   - {fileID: 742347609}
   - {fileID: 142118311}
   - {fileID: 1905651407}

@@ -50,7 +50,7 @@ MonoBehaviour:
   ballExplosionForceRange: {x: 3, y: 6}
   ballExplosionUpwardsModifierRange: {x: 2, y: 4}
   ballExplosionRadiusRange: {x: 10, y: 20}
-  maxBallExplosionDamageRange: {x: 1, y: 5}
+  maxBallExplosionDamageRange: {x: 1, y: 8}
   ballCooldown: 1
   beamDamage: 1
   beamDamageCooldown: 0.25
