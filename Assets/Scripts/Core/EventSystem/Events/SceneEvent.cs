@@ -9,4 +9,4 @@ public struct SceneEventOption
 }
 
 [CreateAssetMenu(fileName = "New Scene Event", menuName = "ScriptableObjects/Events/Scene Event")]
-public class SceneLoadEvent : ParamEvent<SceneEventOption> { }
+public class SceneEvent : ParamEvent<SceneEventOption> { }

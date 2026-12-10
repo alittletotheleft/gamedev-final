@@ -19,7 +19,7 @@ MonoBehaviour:
   moveSmoothness: 0.25
   heightClamps: {x: 8, y: 50}
   maxFovs: {x: 22, y: 40}
-  maxViewOffsets: {x: -3, y: -13}
+  maxViewOffsets: {x: -3, y: -19.2}
   cameraSmoothnessCurve:
     serializedVersion: 2
     m_Curve:
