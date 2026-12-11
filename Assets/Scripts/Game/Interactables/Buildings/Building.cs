@@ -15,6 +15,9 @@ public class Building : MonoBehaviour, IDamageable
     private ScoreComponent score;
 
     [SerializeField] private BuildingEvent ev_BuildingDestroy;
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_ShortDestroy;
+    [SerializeField] private SoundEffectData sfx_Destroy;
 
     private void Awake()
     {
@@ -29,6 +32,11 @@ public class Building : MonoBehaviour, IDamageable
     {
         health.Damage(value);
         shake.Shake();
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_ShortDestroy,
+            position = transform.position,
+            followTarget = transform
+        });
     }
 
     public void Die()
@@ -37,6 +45,11 @@ public class Building : MonoBehaviour, IDamageable
         score.Increment();
         gameState.BuildingCount--;
         ev_BuildingDestroy.Invoke(new BuildingEventOption {});
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Destroy,
+            position = transform.position,
+            followTarget = transform
+        });
         Destroy(gameObject);
     }
 }

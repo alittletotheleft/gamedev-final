@@ -96,6 +96,10 @@ MonoBehaviour:
   - {fileID: 4168652921348784770}
   fireCooldownTime: 1.5
   rotateIdleSpeed: 50
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_Fire: {fileID: 11400000, guid: 896da3bb374eae14bb2c19f1171e7747, type: 2}
+  sfx_Enter: {fileID: 11400000, guid: ed32c246efc97714aa8b6047793e313b, type: 2}
+  sfx_Exit: {fileID: 11400000, guid: 2605d676caeca8a449313a664a77334e, type: 2}
 --- !u!1 &3725603724038371711
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,6 +867,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7020c1f4b15066041871f6670c2d5792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaTurret
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_ShortDestroy: {fileID: 11400000, guid: 026dec1d6cd03164a874789a3d9a8169, type: 2}
+  sfx_Destroy: {fileID: 11400000, guid: d5c09b18f1719ef49a3fa8c782fd6cb3, type: 2}
 --- !u!114 &3131769747104203657
 MonoBehaviour:
   m_ObjectHideFlags: 0

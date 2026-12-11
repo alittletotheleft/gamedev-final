@@ -13,6 +13,10 @@ public class PlasmaTurret : MonoBehaviour, IDamageable
     private ShakeComponent shake;
     private ScoreComponent score;
 
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_ShortDestroy;
+    [SerializeField] private SoundEffectData sfx_Destroy;
+
     private void Awake()
     {
         mainCollider = GetComponent<Collider>();
@@ -26,12 +30,22 @@ public class PlasmaTurret : MonoBehaviour, IDamageable
     {
         health.Damage(value);
         shake.Shake();
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_ShortDestroy,
+            position = transform.position,
+            followTarget = transform
+        });
     }
 
     public void Die()
     {
         debris.SpawnDebris(mainCollider.bounds);
         score.Increment();
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Destroy,
+            position = transform.position,
+            followTarget = transform
+        });
         Destroy(gameObject);
     }
 }

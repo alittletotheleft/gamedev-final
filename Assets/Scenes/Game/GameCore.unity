@@ -4459,6 +4459,8 @@ MonoBehaviour:
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
   playerCamera: {fileID: 2090774560}
   playerCameraOffset: {fileID: 2090774564}
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_Slowed: {fileID: 11400000, guid: caa001025d5415b49acb4d3de07a7d5c, type: 2}
 --- !u!65 &1290251491
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4523,6 +4525,11 @@ MonoBehaviour:
   playerInput: {fileID: 1175028210}
   beam: {fileID: 1036990493}
   debrisBall: {fileID: 6848206576023930197, guid: dca5bf0e200b06848978add87757a8a1, type: 3}
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_BeamStart: {fileID: 11400000, guid: 260d877a07f6cd849b6e45bffa0378fd, type: 2}
+  sfx_BeamStop: {fileID: 11400000, guid: 108d28864191c1145b3fcbb75a94f7bd, type: 2}
+  sfx_DebrisCollect: {fileID: 11400000, guid: 70306ae80a7dd0e4fa22d0894fe23945, type: 2}
+  sfx_DebrisBallDrop: {fileID: 11400000, guid: 696746b2fec83144293f0671c2e675b8, type: 2}
 --- !u!114 &1290251497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9744,6 +9751,10 @@ MonoBehaviour:
   ev_GameUnpause: {fileID: 11400000, guid: 790d2da59f1abe840bb7f82919106740, type: 2}
   ev_SceneLoad: {fileID: 11400000, guid: 0fe6582550073434a95a92cc84363dd0, type: 2}
   mainMenuScene: {fileID: 11400000, guid: 6ff5626458f49624996aee4fb68e9d5f, type: 2}
+  ev_MusicPlay: {fileID: 11400000, guid: 7f090b5ddc313ed4fb1f0ff015291926, type: 2}
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  mus_Game: {fileID: 11400000, guid: 785da5f6e077b48489f51170ba233363, type: 2}
+  sfx_Pause: {fileID: 11400000, guid: c9188f868f4ad2149a01c835790e6b60, type: 2}
 --- !u!114 &1836114340
 MonoBehaviour:
   m_ObjectHideFlags: 0

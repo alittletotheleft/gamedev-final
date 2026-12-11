@@ -1,4 +1,4 @@
-using System.Collections;
+    using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -22,6 +22,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private SceneReference mainMenuScene;
     public static bool IsRunning { get; private set; }
     public static bool IsPaused { get; private set; }
+
+    [Header("Audio")]
+    [SerializeField] private MusicEvent ev_MusicPlay;
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private MusicData mus_Game;
+    [SerializeField] private SoundEffectData sfx_Pause;
 
     private void Start()
     {
@@ -82,6 +88,12 @@ public class GameManager : MonoBehaviour
     {
         ev_GameStart.Invoke();
         IsRunning = true;
+        ev_MusicPlay.Invoke(new MusicEventOption {
+            data = mus_Game,
+            crossfadeDuration = 0f
+        });
+        Debug.Log($"{IsRunning} {IsPaused}");
+        Debug.Log($"{Time.timeScale}");
     }
 
     private void EndGame()
@@ -115,6 +127,9 @@ public class GameManager : MonoBehaviour
         IsPaused = true;
         gameUIManager.Pause();
         ev_GamePause.Invoke();
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Pause
+        });
     }
 
     public void OnGameUnpaused()
@@ -123,6 +138,9 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         gameUIManager.Unpause();
         ev_GameUnpause.Invoke();
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Pause
+        });
     }
 
     public void OnTimeChanged()
@@ -140,6 +158,7 @@ public class GameManager : MonoBehaviour
 
     public void OnGameExited()
     {
+        Time.timeScale = 1f;
         ev_SceneLoad.Invoke(new SceneEventOption {
             sceneReference = mainMenuScene,
             setActive = true

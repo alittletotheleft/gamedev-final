@@ -162,6 +162,8 @@ MonoBehaviour:
   explosionMask:
     serializedVersion: 2
     m_Bits: 384
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_Explode: {fileID: 11400000, guid: d65cc738da8314d4ab0af08fb0931bd6, type: 2}
 --- !u!54 &7740886244060384019
 Rigidbody:
   m_ObjectHideFlags: 0

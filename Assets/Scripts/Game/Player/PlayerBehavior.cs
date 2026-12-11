@@ -8,6 +8,11 @@ public class PlayerBehavior : MonoBehaviour
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private GameObject beam;
     [SerializeField] private GameObject debrisBall;
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_BeamStart;
+    [SerializeField] private SoundEffectData sfx_BeamStop;
+    [SerializeField] private SoundEffectData sfx_DebrisCollect;
+    [SerializeField] private SoundEffectData sfx_DebrisBallDrop;
     private bool isDebrisBallOnCooldown;
 
     public void Initialize()
@@ -23,10 +28,20 @@ public class PlayerBehavior : MonoBehaviour
         if (context.started)
         {
             beam.SetActive(true);
+            ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+                data = sfx_BeamStart,
+                position = transform.position,
+                followTarget = transform
+            });
         }
         else if (context.canceled)
         {
             beam.SetActive(false);
+            ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+                data = sfx_BeamStop,
+                position = transform.position,
+                followTarget = transform
+            });
         }
     }
 
@@ -55,6 +70,11 @@ public class PlayerBehavior : MonoBehaviour
         DebrisBall ball = go.GetComponent<DebrisBall>();
         ball.Initialize(((float)playerStats.Debris)/playerStats.MaxDebris);
         playerStats.Debris = 0;
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_DebrisBallDrop,
+            position = transform.position,
+            followTarget = transform
+        });
         StartCoroutine(DebrisBallCooldown());
     }
 
@@ -81,7 +101,12 @@ public class PlayerBehavior : MonoBehaviour
 
     public void OnDebrisCollect(DebrisEventOption option)
     {
-        playerStats.Debris += option.value;
+        // playerStats.Debris += option.value;
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_DebrisCollect,
+            position = transform.position,
+            followTarget = transform
+        });
         // Debug.Log($"[Player]: Collected {option.value} debris ({playerStats.Debris})");
     }
 

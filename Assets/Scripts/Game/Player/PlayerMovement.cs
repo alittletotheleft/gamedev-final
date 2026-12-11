@@ -11,6 +11,8 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private CinemachineCamera playerCamera;
     [SerializeField] private CinemachineCameraOffset playerCameraOffset;
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_Slowed;
     private Rigidbody rigidbody;
     private Vector2 inputSlide;
     private Vector2 inputFly;
@@ -83,6 +85,12 @@ public class PlayerMovement : MonoBehaviour, ISpeedModifiable
         {
             StopCoroutine(speedModifierCoroutine);
             speedModifierCoroutine = null;
+        }
+        if (modifier < 1f)
+        {
+            ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+                data = sfx_Slowed
+            });
         }
         speedModifierCoroutine = StartCoroutine(ModifySpeedCoroutine(modifier, 1f, duration));
     }

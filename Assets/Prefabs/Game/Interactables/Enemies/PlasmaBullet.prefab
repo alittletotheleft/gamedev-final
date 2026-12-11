@@ -47,6 +47,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6bdc0f294f23f942a00fa23cb29ab95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_Hit: {fileID: 11400000, guid: 051627bcd9dd8ea45be5a3e1b2355c7b, type: 2}
 --- !u!54 &2212098101249836428
 Rigidbody:
   m_ObjectHideFlags: 0

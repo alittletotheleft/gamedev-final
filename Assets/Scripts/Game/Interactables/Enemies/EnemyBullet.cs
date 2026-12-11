@@ -15,6 +15,9 @@ public struct EnemyBulletOption
 public class EnemyBullet : MonoBehaviour
 {
     private EnemyBulletOption enemyBulletOption;
+
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_Hit;
     
     public void Initialize(EnemyBulletOption option)
     {
@@ -38,6 +41,11 @@ public class EnemyBullet : MonoBehaviour
             {
                 speedModifiable.ModifySpeed(enemyBulletOption.slowIntensity, enemyBulletOption.slowDuration);
             }
+            ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+                data = sfx_Hit,
+                position = transform.position,
+                followTarget = transform
+            });
             Die();
         }
     }

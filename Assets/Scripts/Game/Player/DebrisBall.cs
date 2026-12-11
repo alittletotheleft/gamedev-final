@@ -4,6 +4,8 @@ public class DebrisBall : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private LayerMask explosionMask = new();
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_Explode;
     private float powerLevel;
 
     public void Initialize(float level)
@@ -50,6 +52,12 @@ public class DebrisBall : MonoBehaviour
                 }
             }
         }
+
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Explode,
+            position = transform.position,
+            followTarget = transform
+        });
         Destroy(gameObject);
     }
 

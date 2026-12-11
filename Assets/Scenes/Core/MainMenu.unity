@@ -4709,6 +4709,8 @@ MonoBehaviour:
   ev_SceneLoad: {fileID: 11400000, guid: 0fe6582550073434a95a92cc84363dd0, type: 2}
   gameCoreScene: {fileID: 11400000, guid: f2f182a8f8799f6468cb41d966098104, type: 2}
   versionText: {fileID: 353534432}
+  ev_MusicPlay: {fileID: 11400000, guid: 7f090b5ddc313ed4fb1f0ff015291926, type: 2}
+  mus_Game: {fileID: 11400000, guid: 785da5f6e077b48489f51170ba233363, type: 2}
 --- !u!1 &1976280126
 GameObject:
   m_ObjectHideFlags: 0

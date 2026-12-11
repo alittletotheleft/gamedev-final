@@ -14,6 +14,10 @@ public class PlasmaTurretGun : MonoBehaviour
     [SerializeField] private Transform[] barrels;
     [SerializeField] private float fireCooldownTime = 2f;
     [SerializeField] private float rotateIdleSpeed = 50f;
+    [SerializeField] private SoundEffectEvent ev_SoundEffectPlay;
+    [SerializeField] private SoundEffectData sfx_Fire;
+    [SerializeField] private SoundEffectData sfx_Enter;
+    [SerializeField] private SoundEffectData sfx_Exit;
     private Transform target;
     private WaitForSeconds fireCooldown;
     private Coroutine fireCoroutine;
@@ -56,6 +60,11 @@ public class PlasmaTurretGun : MonoBehaviour
                 EnemyBullet b = go.GetComponent<EnemyBullet>();
                 b.Initialize(bulletOption);
             }
+            ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+                data = sfx_Fire,
+                position = transform.position,
+                followTarget = transform
+            });
         }
     }
 
@@ -69,6 +78,11 @@ public class PlasmaTurretGun : MonoBehaviour
             fireCoroutine = null;
         }
         fireCoroutine = StartCoroutine(Fire());
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Enter,
+            position = transform.position,
+            followTarget = transform
+        });
     }
 
     public void OnPlayerExit(Collider player)
@@ -79,5 +93,10 @@ public class PlasmaTurretGun : MonoBehaviour
         if (fireCoroutine == null) return;
         StopCoroutine(fireCoroutine);
         fireCoroutine = null;
+        ev_SoundEffectPlay.Invoke(new SoundEffectEventOption {
+            data = sfx_Exit,
+            position = transform.position,
+            followTarget = transform
+        });
     }
 }

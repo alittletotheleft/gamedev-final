@@ -4,7 +4,7 @@ public class SettingsManager : MonoBehaviour
 {
     [SerializeField] private VolumeSetting[] volumeSettings;
     
-    private void Awake()
+    private void Start()
     {
         foreach (VolumeSetting v in volumeSettings)
         {

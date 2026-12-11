@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ce1fe0a1ca598c4086a6997a9c10a6a, type: 3}
+  m_Name: BeamStart
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectData
+  clips:
+  - {fileID: 8300000, guid: 019e200083ba23042879f97b52170009, type: 3}
+  group: {fileID: -2330914047402738722, guid: 766c9594d3e93a94496622dbeef586ae, type: 2}
+  volume: 1
+  volumeVariance: 0
+  pitch: 1
+  pitchVariance: 0
+  loop: 0
+  spatialBlend: 0
+  minDistance: 150
+  maxDistance: 3000

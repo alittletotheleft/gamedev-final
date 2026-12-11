@@ -89,36 +89,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeamComponent
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
-  beamed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9164595396388683044}
-        m_TargetAssemblyTypeName: Debris, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  unbeamed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9164595396388683044}
-        m_TargetAssemblyTypeName: Debris, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &8731648667359496689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,6 +103,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectComponent
   playerStats: {fileID: 11400000, guid: 5bb068a75f37de14cbb4d45c0da454d4, type: 2}
   value: 1
+  ev_SoundEffectPlay: {fileID: 11400000, guid: 075194eebb5492d478e9a51789c696c2, type: 2}
+  sfx_Collect: {fileID: 11400000, guid: 70306ae80a7dd0e4fa22d0894fe23945, type: 2}
 --- !u!1 &8489481094033896912
 GameObject:
   m_ObjectHideFlags: 0
